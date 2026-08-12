@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Gemma 4 Action Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #686868;
+      --line: #d8d8d5;
+      --surface: #f4f4f1;
+      --paper: #ffffff;
+      --accent: #176b52;
+      --fall: #b33a2f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input { font: inherit; }
+
+    button { color: inherit; }
+
+    .app {
+      height: 100vh;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    header {
+      min-height: 64px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand { min-width: 0; }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 720;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3px;
+      flex: 0 0 auto;
+    }
+
+    .tab {
+      min-height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--paper);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+    }
+
+    main {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+    }
+
+    .viewer {
+      min-width: 0;
+      background: #101211;
+      color: #fff;
+      display: grid;
+      grid-template-rows: minmax(260px, 1fr) auto;
+    }
+
+    .stage {
+      min-height: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: calc(100vh - 250px);
+      object-fit: contain;
+      background: #000;
+    }
+
+    .details {
+      border-top: 1px solid #303331;
+      padding: 18px 24px 20px;
+      display: grid;
+      grid-template-columns: minmax(180px, .8fr) minmax(280px, 1.5fr) auto;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: #aeb6b1;
+      font-size: 11px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .action-name {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 720;
+      overflow-wrap: anywhere;
+    }
+
+    .answer {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f0f2f0;
+    }
+
+    .score {
+      min-width: 74px;
+      text-align: right;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 760;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score small {
+      display: block;
+      margin-top: 7px;
+      color: #aeb6b1;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    aside {
+      min-height: 0;
+      border-left: 1px solid var(--line);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--paper);
+    }
+
+    .queue-header {
+      min-height: 54px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .queue-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .auto {
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .auto input { accent-color: var(--accent); }
+
+    .playlist {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .video-row {
+      width: 100%;
+      min-height: 64px;
+      padding: 9px 16px;
+      border: 0;
+      border-bottom: 1px solid #ecece8;
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .video-row:hover { background: #f8f8f5; }
+
+    .video-row[aria-current="true"] {
+      background: #eef6f2;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    body[data-group="fall"] .video-row[aria-current="true"] {
+      background: #fcf0ee;
+      box-shadow: inset 3px 0 0 var(--fall);
+    }
+
+    .rank {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-copy { min-width: 0; }
+
+    .row-action {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 680;
+    }
+
+    .row-model {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .row-score {
+      font-size: 12px;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .navigation {
+      min-height: 58px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-button {
+      border: 0;
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav-button:first-child { border-right: 1px solid var(--line); }
+    .nav-button:hover:not(:disabled) { background: var(--surface); }
+    .nav-button:disabled { color: #b9b9b5; cursor: not-allowed; }
+
+    .error {
+      margin: auto;
+      padding: 28px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .app { height: auto; min-height: auto; }
+      header { padding: 10px 14px; }
+      .brand p { display: none; }
+      .tab { padding: 0 10px; }
+      main { display: block; }
+      .viewer { grid-template-rows: auto auto; }
+      .stage { padding: 0; min-height: 0; background: #000; }
+      video { aspect-ratio: 16 / 9; height: auto; max-height: 56vh; }
+      .details {
+        padding: 15px 16px 17px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 15px;
+      }
+      .details > div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+      .action-name { font-size: 18px; }
+      .score { grid-column: 2; grid-row: 1; }
+      aside { border-left: 0; border-top: 1px solid var(--line); }
+      .playlist { max-height: 430px; }
+    }
+
+    @media (max-width: 440px) {
+      h1 { font-size: 16px; }
+      .tabs { width: 184px; }
+      .tab { padding: 0 6px; font-size: 12px; }
+      .stage { min-height: 220px; }
+      video { min-height: 220px; }
+      .queue-header { padding-inline: 12px; }
+      .video-row { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body data-group="general">
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Gemma 4 Action Demo</h1>
+        <p>20 selected clips · 8-frame inference</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Video group">
+        <button class="tab" role="tab" data-group="general" aria-selected="true">General · 10</button>
+        <button class="tab" role="tab" data-group="fall" aria-selected="false">Fall · 10</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="viewer" aria-label="Selected video">
+        <div class="stage">
+          <video id="player" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="details">
+          <div>
+            <p class="eyebrow">Ground truth</p>
+            <h2 class="action-name" id="actionName">Loading</h2>
+          </div>
+          <div>
+            <p class="eyebrow" id="answerLabel">Model response</p>
+            <p class="answer" id="modelAnswer">Loading manifest...</p>
+          </div>
+          <div class="score" id="score">–<small>judge score</small></div>
+        </div>
+      </section>
+
+      <aside aria-label="Video playlist">
+        <div class="queue-header">
+          <p class="queue-title" id="queueTitle">General actions</p>
+          <label class="auto"><input id="autoAdvance" type="checkbox"> Auto advance</label>
+        </div>
+        <div class="playlist" id="playlist"></div>
+        <div class="navigation">
+          <button class="nav-button" id="previous" type="button" title="Previous video" aria-label="Previous video">←</button>
+          <button class="nav-button" id="next" type="button" title="Next video" aria-label="Next video">→</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const state = { videos: [], group: "general", index: 0 };
+    const player = document.querySelector("#player");
+    const playlist = document.querySelector("#playlist");
+    const actionName = document.querySelector("#actionName");
+    const modelAnswer = document.querySelector("#modelAnswer");
+    const answerLabel = document.querySelector("#answerLabel");
+    const score = document.querySelector("#score");
+    const queueTitle = document.querySelector("#queueTitle");
+    const previous = document.querySelector("#previous");
+    const next = document.querySelector("#next");
+    const autoAdvance = document.querySelector("#autoAdvance");
+
+    function currentVideos() {
+      return state.videos.filter((video) => video.group === state.group);
+    }
+
+    function titleCase(value) {
+      return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+    }
+
+    function renderPlaylist() {
+      playlist.replaceChildren();
+      currentVideos().forEach((video, index) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "video-row";
+        row.dataset.index = index;
+        row.setAttribute("aria-current", String(index === state.index));
+        row.innerHTML = `
+          <span class="rank">${String(index + 1).padStart(2, "0")}</span>
+          <span class="row-copy">
+            <span class="row-action">${titleCase(video.action)}</span>
+            <span class="row-model">${video.selection_model}</span>
+          </span>
+          <span class="row-score">${video.selection_score}/10</span>`;
+        row.addEventListener("click", () => selectVideo(index, true));
+        playlist.append(row);
+      });
+    }
+
+    function selectVideo(index, play = false) {
+      const videos = currentVideos();
+      state.index = Math.max(0, Math.min(index, videos.length - 1));
+      const video = videos[state.index];
+      player.src = `videos/${encodeURIComponent(video.file)}`;
+      actionName.textContent = titleCase(video.action);
+      modelAnswer.textContent = video.original_model_answer;
+      answerLabel.textContent = `${video.selection_model} response`;
+      score.innerHTML = `${video.selection_score}<small>judge score / 10</small>`;
+      previous.disabled = state.index === 0;
+      next.disabled = state.index === videos.length - 1;
+      document.querySelectorAll(".video-row").forEach((row, rowIndex) => {
+        row.setAttribute("aria-current", String(rowIndex === state.index));
+      });
+      document.querySelector(`[data-index="${state.index}"]`)?.scrollIntoView({ block: "nearest" });
+      if (play) player.play().catch(() => {});
+    }
+
+    function setGroup(group) {
+      state.group = group;
+      state.index = 0;
+      document.body.dataset.group = group;
+      queueTitle.textContent = group === "general" ? "General actions" : "Fall actions";
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab.dataset.group === group));
+      });
+      renderPlaylist();
+      selectVideo(0);
+    }
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => setGroup(tab.dataset.group));
+    });
+
+    previous.addEventListener("click", () => selectVideo(state.index - 1, true));
+    next.addEventListener("click", () => selectVideo(state.index + 1, true));
+    player.addEventListener("ended", () => {
+      if (!autoAdvance.checked) return;
+      const videos = currentVideos();
+      selectVideo((state.index + 1) % videos.length, true);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.key === "ArrowLeft" && !previous.disabled) selectVideo(state.index - 1, true);
+      if (event.key === "ArrowRight" && !next.disabled) selectVideo(state.index + 1, true);
+    });
+
+    fetch("videos/manifest.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`Manifest request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((manifest) => {
+        state.videos = manifest.videos;
+        setGroup("general");
+      })
+      .catch((error) => {
+        document.querySelector(".stage").innerHTML = `<p class="error">${error.message}</p>`;
+        modelAnswer.textContent = "Start the local HTTP server before opening this page.";
+      });
+  </script>
+</body>
+</html>
