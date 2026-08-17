@@ -1,6 +1,6 @@
 {
   "description": "Selected Gemma 4 action-recognition demo videos",
-  "video_count": 20,
+  "video_count": 25,
   "videos": [
     {
       "id": "general-01",
@@ -251,6 +251,76 @@
       "original_video_id": "data/face_planting/validation/faceplanting_JR9LTG9F4j0.mp4",
       "original_model_answer": "a person slips while standing on a snowboard in a snowy field and falls forward onto the snow.",
       "size_bytes": 519104
+    },
+    {
+      "id": "general-11",
+      "group": "general",
+      "rank": 11,
+      "action": "bull fighting",
+      "file": "general_11_bull_fighting__-xweDqBbx3Q_000042_000052.mp4",
+      "selection_model": "e4b-MQ",
+      "selection_score": 10,
+      "original_video_id": "kinetic600/bull fighting/-xweDqBbx3Q_000042_000052",
+      "original_model_answer": "a bullfighter uses a pink and yellow cape to taunt a bull in a sandy arena.",
+      "judge_result": "Score: 10  \nReason: Accurately captures core action, concise, relevant, no hallucinations, replies in English.",
+      "size_bytes": 2980880,
+      "sha256": "5275b9172ff75b1f28a66262db285647e6fd57138ac2ea7f9fb1768c8cfb3640"
+    },
+    {
+      "id": "general-12",
+      "group": "general",
+      "rank": 12,
+      "action": "bull fighting",
+      "file": "general_12_bull_fighting__7kQHDtA6CXk_000096_000106.mp4",
+      "selection_model": "e4b-MQ",
+      "selection_score": 10,
+      "original_video_id": "kinetic600/bull fighting/7kQHDtA6CXk_000096_000106",
+      "original_model_answer": "a bullfighter uses a pink cape to taunt a bull in a ring while other performers watch.",
+      "judge_result": "Score: 10  \nReason: Correct action, concise, relevant details, no hallucinations, English used.",
+      "size_bytes": 1691060,
+      "sha256": "5d9158982548ed645233b8ca5edfa9c8b3dcdd0fd137ece7a0050ad67c1978fa"
+    },
+    {
+      "id": "general-13",
+      "group": "general",
+      "rank": 13,
+      "action": "bull fighting",
+      "file": "general_13_bull_fighting__bBDYuBUBI-o_000012_000022.mp4",
+      "selection_model": "e4b-MQ",
+      "selection_score": 10,
+      "original_video_id": "kinetic600/bull fighting/bBDYuBUBI-o_000012_000022",
+      "original_model_answer": "a bullfighter uses a red cape to taunt a bull in a crowded arena.",
+      "judge_result": "Score: 10  \nReason: Correctly identifies action, concise, relevant, no hallucinations, and responds in English.",
+      "size_bytes": 732134,
+      "sha256": "7e5c2e37d4c7418ae763fa8109625743dc5b0bef7e11d6df641fcf3a8d140c6b"
+    },
+    {
+      "id": "general-14",
+      "group": "general",
+      "rank": 14,
+      "action": "bull fighting",
+      "file": "general_14_bull_fighting__f55dXaZ8QfI_000013_000023.mp4",
+      "selection_model": "e4b-MQ",
+      "selection_score": 10,
+      "original_video_id": "kinetic600/bull fighting/f55dXaZ8QfI_000013_000023",
+      "original_model_answer": "a bull charges at a man in a pink cape, who is then knocked down and trampled.",
+      "judge_result": "Score: 10  \nReason: Correctly identifies the core action, is concise and relevant, avoids hallucinations, and uses English.",
+      "size_bytes": 2852860,
+      "sha256": "a1e417b38965b7ca5e2e1473871b2450de151a2b0cbf9bc5683e1eea0a7a45ab"
+    },
+    {
+      "id": "general-15",
+      "group": "general",
+      "rank": 15,
+      "action": "bull fighting",
+      "file": "general_15_bull_fighting__xoYyKR-sZME_000010_000020.mp4",
+      "selection_model": "e4b-MQ",
+      "selection_score": 10,
+      "original_video_id": "kinetic600/bull fighting/xoYyKR-sZME_000010_000020",
+      "original_model_answer": "a bullfighter in a pink cape taunts a bull in a sandy arena while other people watch from the sidelines.",
+      "judge_result": "Score: 10  \nReason: Correctly identifies bullfighting, concise, relevant, avoids hallucinations, and is in English.",
+      "size_bytes": 597797,
+      "sha256": "9fa14eba1ec31e326ea26bda3db4a57d3af8b7550cd7f5d8ffcc1adb7bb02c90"
     }
   ]
 }
